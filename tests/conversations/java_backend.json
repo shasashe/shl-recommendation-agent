@@ -1,0 +1,13 @@
+{
+  "conversation": [
+    {
+      "role": "user",
+      "content": "Need assessments for senior Java backend engineers"
+    }
+  ],
+  "expected": [
+    "Java 8 (New)",
+    "Core Java (Advanced Level) (New)",
+    "Java Frameworks (New)"
+  ]
+}

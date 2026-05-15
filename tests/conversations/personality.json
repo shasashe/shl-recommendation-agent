@@ -1,0 +1,12 @@
+{
+  "conversation": [
+    {
+      "role": "user",
+      "content": "Need personality assessments for hiring managers"
+    }
+  ],
+  "expected": [
+    "Occupational Personality Questionnaire OPQ32r",
+    "OPQ Leadership Report"
+  ]
+}

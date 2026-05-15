@@ -1,0 +1,20 @@
+{
+  "conversation": [
+    {
+      "role": "user",
+      "content": "Need backend developer assessments"
+    },
+    {
+      "role": "assistant",
+      "content": "Can you specify technologies?"
+    },
+    {
+      "role": "user",
+      "content": "Java and Kafka"
+    }
+  ],
+  "expected": [
+    "Java 8 (New)",
+    "Apache Kafka (New)"
+  ]
+}

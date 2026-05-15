@@ -1,0 +1,12 @@
+{
+  "conversation": [
+    {
+      "role": "user",
+      "content": "Need Kafka and agile assessments for backend engineers"
+    }
+  ],
+  "expected": [
+    "Apache Kafka (New)",
+    "Agile Software Development"
+  ]
+}
