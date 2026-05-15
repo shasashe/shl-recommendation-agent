@@ -1,77 +1,27 @@
 import os
-
 from openai import OpenAI
 
-
-GROK_API_KEY = os.getenv(
-    "GROK_API_KEY"
+client = OpenAI(
+    api_key=os.getenv("GROK_API_KEY"),
+    base_url="https://api.x.ai/v1"
 )
 
+try:
 
-client = None
+    models = client.models.list()
 
-if GROK_API_KEY:
+    print("\n=== AVAILABLE MODELS ===")
 
-    client = OpenAI(
-        api_key=GROK_API_KEY,
-        base_url="https://api.x.ai/v1"
-    )
+    for model in models.data:
+        print(model.id)
+
+    print("========================\n")
+
+except Exception as e:
+
+    print("MODEL LIST ERROR:", str(e))
 
 
-def ask_grok(
-    system_prompt,
-    conversation,
-    catalog_items,
-    task="recommend"
-):
+def ask_grok(*args, **kwargs):
 
-    if client is None:
-
-        return (
-            "LLM service unavailable."
-        )
-
-    catalog_text = ""
-
-    for item in catalog_items[:10]:
-
-        catalog_text += f"""
-Name: {item.get('name', '')}
-Description: {item.get('description', '')}
-URL: {item.get('url', '')}
-"""
-
-    messages = [
-        {
-            "role": "system",
-            "content": system_prompt
-        }
-    ]
-
-    for msg in conversation:
-
-        messages.append({
-            "role": msg.role,
-            "content": msg.content
-        })
-
-    messages.append({
-        "role": "system",
-        "content": (
-            f"Task: {task}\n\n"
-            f"Catalog:\n{catalog_text}"
-        )
-    })
-
-    response = client.chat.completions.create(
-        model="grok-2-latest",
-        messages=messages,
-        temperature=0.2
-    )
-
-    return (
-        response
-        .choices[0]
-        .message
-        .content
-    )
+    return "Debug mode active."
