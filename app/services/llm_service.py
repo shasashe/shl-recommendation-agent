@@ -64,7 +64,7 @@ URL: {item.get('url', '')}
     })
 
     response = client.chat.completions.create(
-        model="grok-beta",
+        model="grok-2-latest",
         messages=messages,
         temperature=0.2
     )
